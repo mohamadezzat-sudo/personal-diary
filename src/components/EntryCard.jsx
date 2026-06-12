@@ -1,10 +1,15 @@
-export default function EntryCard({ entry, onDelete }) {
+export default function EntryCard({ entry, onDelete, onClick }) {
   return (
-    <div className="bg-white p-4 rounded-lg shadow-md border border-gray-200 relative group">
+    <div 
+    onClick={onClick}
+    className="bg-white p-4 rounded-lg shadow-md border border-gray-200 relative group">
       <div className="w-full h-32 bg-gray-100 rounded overflow-hidden">
-<button
-onClick={() => onDelete(entry.id)}
-className="absolute top-2 right-2 text-red-500 hover:text-red-700 font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity"
+<button 
+  onClick={(e) => {
+    e.stopPropagation(); // This prevents the click from reaching the card's div
+    onDelete(entry.id);
+  }}
+  className="absolute top-2 right-2 text-red-500 hover:text-red-700 font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity"
 >
   X
 </button>

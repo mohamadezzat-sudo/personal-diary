@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import EntryList from './components/EntryList';
 import AddEntryModal from './components/AddEntryModal';
+import ViewEntryModal from './components/ViewEntryModal';
 
 function App() {
 
@@ -11,6 +12,10 @@ function App() {
   });
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  const [selectedEntry, setSelectedEntry] = useState(null);
+
+  const closeViewModal = () => setSelectedEntry(null);
 
   const deleteEntry = (id) => {
     setEntries(entries.filter((entry) => entry.id !== id));
@@ -24,7 +29,11 @@ function App() {
     <div className="min-h-screen bg-gray-50 p-4">
       <Header onAddClick={() => setIsAddModalOpen(true)} />
 
-      <EntryList entries={entries} onDelete={deleteEntry} />
+      <EntryList 
+      entries={entries} 
+      onDelete={deleteEntry} 
+      onEntryClick={(entry) => setSelectedEntry(entry)}
+      />
 
       {isAddModalOpen && (
         <AddEntryModal
@@ -33,6 +42,14 @@ function App() {
           entries={entries}
         />
       )}
+
+        {selectedEntry && (
+          <ViewEntryModal 
+          entry={selectedEntry} 
+          onClose={() => setSelectedEntry(null)}
+          />
+        )}
+      
     </div>
   );
 }
